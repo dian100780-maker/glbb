@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gerak Lurus Berubah Beraturan — Virtual Praktikum</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--text:#e6eef8;--accent:#7dd3fc}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #081827 100%); color:var(--text)}
+    header{padding:18px 24px; display:flex; gap:18px; align-items:center}
+    h1{margin:0;font-size:20px}
+    .container{display:grid; grid-template-columns:1fr 420px; gap:18px; padding:0 24px 40px}
+    .card{background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; box-shadow: 0 6px 18px rgba(2,6,23,0.6)}
+    .left{padding:12px}
+    .controls{display:flex; gap:10px; align-items:center; margin-bottom:10px}
+    label{font-size:13px}
+    input[type=range]{width:200px}
+    canvas{background:#ffffff04; border-radius:8px; display:block}
+    .small{font-size:13px; opacity:0.9}
+    .lkpd{line-height:1.5}
+    .btn{background:var(--accent); color:#00121a; padding:8px 12px; border-radius:8px; border:none; cursor:pointer}
+    footer{padding:12px 24px; font-size:13px; opacity:0.85}
+    .row{display:flex; gap:10px; align-items:center}
+    .graph-wrap{margin-top:12px}
+    pre{white-space:pre-wrap; font-family:inherit}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Gerak Lurus Berubah Beraturan (GLBB) — Halaman Praktikum Virtual</h1>
+  </header>
+  <main class="container">
+    <section class="card left">
+      <h2>Ringkasan Materi (singkat)</h2>
+      <p class="small">Gerak Lurus Berubah Beraturan (GLBB) adalah gerak benda pada lintasan lurus dengan percepatan konstan. Persamaan dasar: <strong>s = v₀t + ½at²</strong> dan <strong>v = v₀ + at</strong>, di mana <em>s</em> = perpindahan (m), <em>v₀</em> = kecepatan awal (m/s), <em>a</em> = percepatan (m/s²), <em>t</em> = waktu (s). Grafik kecepatan terhadap waktu berupa garis lurus, sedangkan grafik jarak terhadap waktu berupa parabola.</p>
+
+      <div style="height:12px"></div>
+      <h3>Praktikum Virtual — Tujuan</h3>
+      <ul class="small">
+        <li>Memahami hubungan antara kecepatan, percepatan, dan perpindahan pada GLBB.</li>
+        <li>Mempelajari bagaimana percepatan konstan memengaruhi bentuk grafik s(t) dan v(t).</li>
+      </ul>
+
+      <h3>Kontrol Animasi</h3>
+      <div class="controls">
+        <div class="row">
+          <label for="v0">Kecepatan awal (m/s): </label>
+          <input id="v0" type="range" min="0" max="10" step="0.5" value="2">
+          <span id="v0-val">2.0 m/s</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="row">
+          <label for="acc">Percepatan (m/s²): </label>
+          <input id="acc" type="range" min="-5" max="5" step="0.2" value="1">
+          <span id="acc-val">1.0 m/s²</span>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="play" class="btn">Play</button>
+        <button id="pause" class="btn">Pause</button>
+        <button id="reset" class="btn">Reset</button>
+      </div>
+
+      <h3>Animasi Gerak (Diagram Kartesius)</h3>
+      <p class="small">Diagram menggunakan skala terkecil 1 m. Objek bergerak sesuai kecepatan awal dan percepatan.</p>
+      <canvas id="scene" width="820" height="240"></canvas>
+
+      <div class="graph-wrap">
+        <h3>Grafik Kecepatan vs Waktu</h3>
+        <canvas id="chart-v" width="820" height="180"></canvas>
+      </div>
+
+      <div class="graph-wrap">
+        <h3>Grafik Jarak vs Waktu</h3>
+        <canvas id="chart-s" width="820" height="180"></canvas>
+      </div>
+
+    </section>
+
+    <aside class="card" style="height:100%; overflow:auto">
+      <h2>LKPD — Lembar Kegiatan Siswa</h2>
+      <div class="lkpd small">
+        <h4>Informasi Singkat</h4>
+        <p>Nama: ____________________  Kelas: ______ Tanggal: ______</p>
+        <h4>Alat dan Bahan</h4>
+        <ul>
+          <li>Komputer atau tablet dengan browser modern</li>
+          <li>Halaman praktikum ini (virtual)</li>
+        </ul>
+
+        <h4>Langkah Kegiatan</h4>
+        <ol>
+          <li>Buka halaman praktikum ini.</li>
+          <li>Atur kecepatan awal (<em>v₀</em>) dan percepatan (<em>a</em>) menggunakan slider.</li>
+          <li>Tekan <em>Play</em>. Amati pergerakan benda dan catat perubahan posisi serta kecepatan terhadap waktu.</li>
+          <li>Catat beberapa pasangan waktu &amp; kecepatan serta waktu &amp; jarak dari grafik.</li>
+          <li>Ulangi untuk minimal 3 kombinasi nilai <em>v₀</em> dan <em>a</em>.</li>
+        </ol>
+
+        <h4>Format Pencatatan (contoh)</h4>
+        <pre>
+Kecepatan awal v₀ = ______ m/s, Percepatan a = ______ m/s²
+Waktu (s)    Kecepatan (m/s)    Jarak (m)
+0            ______             0
+1            ______             ______
+2            ______             ______
+3            ______             ______
+4            ______             ______
+5            ______             ______
+        </pre>
+
+        <h4>Pertanyaan Analisis</h4>
+        <ol>
+          <li>Bagaimana bentuk grafik kecepatan terhadap waktu? Apa hubungannya dengan nilai percepatan?</li>
+          <li>Bagaimana bentuk grafik jarak terhadap waktu? Mengapa berbentuk parabola?</li>
+          <li>Jika percepatan bernilai negatif, bagaimana grafik kecepatan dan jarak berubah?</li>
+        </ol>
+
+        <h4>Refleksi</h4>
+        <p>Tuliskan singkat (2-3 kalimat) apa yang Anda pelajari dari praktikum ini:</p>
+        <p>_____________________________________________________________________</p>
+
+      </div>
+    </aside>
+  </main>
+  <footer class="card">
+    Petunjuk singkat: skala 1 m = 60 px. Perubahan posisi dihitung dengan rumus s = v₀t + ½at².
+  </footer>
+
+  <script>
+    const pxPerMeter = 60;
+    const scene = document.getElementById('scene');
+    const sctx = scene.getContext('2d');
+    const chartV = document.getElementById('chart-v');
+    const vctx = chartV.getContext('2d');
+    const chartS = document.getElementById('chart-s');
+    const sChartCtx = chartS.getContext('2d');
+
+    const v0Input = document.getElementById('v0');
+    const v0Val = document.getElementById('v0-val');
+    const accInput = document.getElementById('acc');
+    const accVal = document.getElementById('acc-val');
+    const playBtn = document.getElementById('play');
+    const pauseBtn = document.getElementById('pause');
+    const resetBtn = document.getElementById('reset');
+
+    let v0 = parseFloat(v0Input.value);
+    let a = parseFloat(accInput.value);
+    let play = false;
+    let t = 0;
+    let lastTime = null;
+    let data = [];
+
+    v0Input.addEventListener('input', ()=>{ v0 = parseFloat(v0Input.value); v0Val.textContent = v0.toFixed(1)+ ' m/s'; });
+    accInput.addEventListener('input', ()=>{ a = parseFloat(accInput.value); accVal.textContent = a.toFixed(1)+ ' m/s²'; });
+
+    playBtn.addEventListener('click', ()=>{ if(!play){ play=true; lastTime=null; requestAnimationFrame(loop); }});
+    pauseBtn.addEventListener('click', ()=>{ play=false; lastTime=null; });
+    resetBtn.addEventListener('click', ()=>{ play=false; t=0; data=[]; lastTime=null; drawAll(); });
+
+    function drawScene(){
+      const w = scene.width; const h = scene.height;
+      sctx.clearRect(0,0,w,h);
+      const originX = 40, baseY = h-30;
+      sctx.strokeStyle = '#345';
+      sctx.beginPath();
+      sctx.moveTo(originX, baseY);
+      sctx.lineTo(w-10, baseY);
+      sctx.stroke();
+
+      if(data.length>0){
+        const sNow = data[data.length-1].s;
+        const px = originX + sNow*pxPerMeter;
+        sctx.beginPath(); sctx.arc(px, baseY, 8,0,Math.PI*2);
+        sctx.fillStyle = '#ffec99'; sctx.fill();
+        sctx.strokeStyle = '#ffd27f'; sctx.stroke();
+        sctx.fillStyle = '#cfeefc'; sctx.fillText('s='+sNow.toFixed(2)+' m', px+12, baseY-10);
+        sctx.fillText('t='+t.toFixed(2)+' s', px+12, baseY+6);
+      }
+    }
+
+    function drawChartV(){
+      const w = chartV.width, h = chartV.height;
+      vctx.clearRect(0,0,w,h);
+      vctx.strokeStyle = '#214';
+      vctx.beginPath(); vctx.moveTo(40,10); vctx.lineTo(40,h-30); vctx.lineTo(w-10,h-30); vctx.stroke();
+      vctx.fillStyle = '#bfe9ff'; vctx.fillText('t (s)', w-50,h-12);
+      vctx.fillText('v (m/s)', 6,18);
+
+      if(data.length>0){
+        const tMax = Math.max(5, data[data.length-1].t);
+        const vMax = Math.max(5, ...data.map(d=>d.v));
+        const plotLeft=40, plotBottom=h-30, plotRight=w-10, plotTop=10;
+        const plotW=plotRight-plotLeft, plotH=plotBottom-plotTop;
+
+        vctx.beginPath();
+        data.forEach((d,i)=>{
+          const x = plotLeft + (d.t/tMax)*plotW;
+          const y = plotBottom - (d.v/vMax)*plotH;
+          if(i===0) vctx.moveTo(x,y); else vctx.lineTo(x,y);
+        });
+        vctx.strokeStyle='#7dd3fc'; vctx.lineWidth=2; vctx.stroke();
+      }
+    }
+
+    function drawChartS(){
+      const w = chartS.width, h = chartS.height;
+      sChartCtx.clearRect(0,0,w,h);
+      sChartCtx.strokeStyle = '#214';
+      sChartCtx.beginPath(); sChartCtx.moveTo(40,10); sChartCtx.lineTo(40,h-30); sChartCtx.lineTo(w-10,h-30); sChartCtx.stroke();
+      sChartCtx.fillStyle = '#bfe9ff'; sChartCtx.fillText('t (s)', w-50,h-12);
+      sChartCtx.fillText('s (m)', 6,18);
+
+      if(data.length>0){
+        const tMax = Math.max(5, data[data.length-1].t);
+        const sMax = Math.max(5, ...data.map(d=>d.s));
+        const plotLeft=40, plotBottom=h-30, plotRight=w-10, plotTop=10;
+        const plotW=plotRight-plotLeft, plotH=plotBottom-plotTop;
+
+        sChartCtx.beginPath();
+        data.forEach((d,i)=>{
+          const x = plotLeft + (d.t/tMax)*plotW;
+          const y = plotBottom - (d.s/sMax)*plotH;
+          if(i===0) sChartCtx.moveTo(x,y); else sChartCtx.lineTo(x,y);
+        });
+        sChartCtx.strokeStyle='#ffd27f'; sChartCtx.lineWidth=2; sChartCtx.stroke();
+      }
+    }
+
+    function drawAll(){ drawScene(); drawChartV(); drawChartS(); }
+
+    function loop(timestamp){
+      if(!play) return;
+      if(lastTime===null) lastTime=timestamp;
+      const dt=(timestamp-lastTime)/1000; lastTime=timestamp;
+      t+=dt;
+      const v=v0+a*t;
+      const s=v0*t+0.5*a*t*t;
+      data.push({t,v,s});
+      if(data.length>600) data.shift();
+      drawAll();
+      requestAnimationFrame(loop);
+    }
+
+    drawAll();
+  </script>
+</body>
+</html>
